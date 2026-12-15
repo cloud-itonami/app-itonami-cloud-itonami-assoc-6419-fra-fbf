@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6419-fra-fbf
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fbfindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6419-fra-fbf")
+  (:iri-base "https://itonami.cloud/ns/fbf-industry-rule-catalog#")
+
+  (class :fbf-industry-rule-catalog/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:fbf-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :fbf-industry-rule-catalog/ruleId)
+    (:required [:fbf-industry-rule-catalog/ruleId :fbf-industry-rule-catalog/ruleTitle :fbf-industry-rule-catalog/ruleCategory :fbf-industry-rule-catalog/effectiveDate :fbf-industry-rule-catalog/lastAmendmentDate :fbf-industry-rule-catalog/isActive :fbf-industry-rule-catalog/factId])
+    (:invariant "An association not admitted by association-covered? has no spec-basis and full stop — never fabricate one.")
+    (:meaning "Bounded ABI contract governing the association-facts catalog surface"))
+
+  (class :fbf-industry-rule-catalog/AssociationCoverage
+    (:extends [:kotoba/Resource])
+    (:implements [:fbf-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :fbf-industry-rule-catalog/coverageId)
+    (:required [:fbf-industry-rule-catalog/coverageId :fbf-industry-rule-catalog/associationCode :fbf-industry-rule-catalog/iso3166Code :fbf-industry-rule-catalog/isicCode :fbf-industry-rule-catalog/isCovered :fbf-industry-rule-catalog/coverageDate :fbf-industry-rule-catalog/ruleId])
+    (:invariant "A rule must have a non-nil effectiveDate and a unique ruleId within the catalog.")
+    (:meaning "Atomic unit of self-regulatory rule within the FBF catalog"))
+
+  (class :fbf-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:fbf-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :fbf-industry-rule-catalog/factId)
+    (:required [:fbf-industry-rule-catalog/factId :fbf-industry-rule-catalog/factSource :fbf-industry-rule-catalog/factStatement :fbf-industry-rule-catalog/factTimestamp :fbf-industry-rule-catalog/isVerified :fbf-industry-rule-catalog/abiId :fbf-industry-rule-catalog/entryId])
+    (:invariant "A compliance fact must reference exactly one source rule and carry a verified or unverified status.")
+    (:meaning "Atomic compliance assertion derived from the association-facts ABI"))
+
+  (class :fbf-industry-rule-catalog/AssociationFactsAbi
+    (:extends [:kotoba/Resource])
+    (:implements [:fbf-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :fbf-industry-rule-catalog/abiId)
+    (:required [:fbf-industry-rule-catalog/abiId :fbf-industry-rule-catalog/abiVersion :fbf-industry-rule-catalog/abiSurface :fbf-industry-rule-catalog/lastUpdated :fbf-industry-rule-catalog/isReadOnly])
+    (:invariant "Entries are append-only; once written, entryHash must remain constant and entryTimestamp must be monotonic.")
+    (:meaning "Immutable audit record ensuring traceability of governance operations"))
+
+  (class :fbf-industry-rule-catalog/GovernanceActor
+    (:extends [:kotoba/Resource])
+    (:implements [:fbf-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :fbf-industry-rule-catalog/actorId)
+    (:required [:fbf-industry-rule-catalog/actorId :fbf-industry-rule-catalog/actorName :fbf-industry-rule-catalog/actorRole :fbf-industry-rule-catalog/actorScope :fbf-industry-rule-catalog/actorActive])
+    (:invariant "An actor must have a defined actorRole and actorScope before being activated.")
+    (:meaning "Designated entity with governance authority in the compliance-fact federation"))
+
+  (class :fbf-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:fbf-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :fbf-industry-rule-catalog/entryId)
+    (:required [:fbf-industry-rule-catalog/entryId :fbf-industry-rule-catalog/entryTimestamp :fbf-industry-rule-catalog/entryAction :fbf-industry-rule-catalog/entryActorId :fbf-industry-rule-catalog/entryHash :fbf-industry-rule-catalog/actorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable entry in the audit ledger recording a governance or catalog operation."))
+
+  (relation :fbf-industry-rule-catalog/ruleCoversAssociation
+    (:from :fbf-industry-rule-catalog/RegulatoryRule)
+    (:to :fbf-industry-rule-catalog/AssociationCoverage)
+    (:foreign-key :fbf-industry-rule-catalog/ruleId))
+
+  (relation :fbf-industry-rule-catalog/factDerivedFromRule
+    (:from :fbf-industry-rule-catalog/ComplianceFact)
+    (:to :fbf-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :fbf-industry-rule-catalog/factId))
+
+  (relation :fbf-industry-rule-catalog/abiGovernsFacts
+    (:from :fbf-industry-rule-catalog/AssociationFactsAbi)
+    (:to :fbf-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :fbf-industry-rule-catalog/abiId))
+
+  (relation :fbf-industry-rule-catalog/actorRecordsEntry
+    (:from :fbf-industry-rule-catalog/GovernanceActor)
+    (:to :fbf-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :fbf-industry-rule-catalog/actorId))
+
+  (relation :fbf-industry-rule-catalog/entryVerifiesFact
+    (:from :fbf-industry-rule-catalog/AuditLedgerEntry)
+    (:to :fbf-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :fbf-industry-rule-catalog/entryId))
+
+  (action :fbf-industry-rule-catalog/register-regulatory-rule
+    (:target :fbf-industry-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new self-regulatory rule into the FBF catalog with its metadata and effective date."))
+
+  (action :fbf-industry-rule-catalog/evaluate-association-coverage
+    (:target :fbf-industry-rule-catalog/AssociationCoverage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the association-covered? predicate against an association code and ISO3166 country to determine spec-basis admission."))
+
+  (action :fbf-industry-rule-catalog/record-compliance-fact
+    (:target :fbf-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a new compliance fact to the catalog derived from the association-facts ABI surface."))
+
+  (action :fbf-industry-rule-catalog/append-audit-entry
+    (:target :fbf-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the audit ledger recording a governance operation with cryptographic hash."))
+
+  (action :fbf-industry-rule-catalog/activate-governance-actor
+    (:target :fbf-industry-rule-catalog/GovernanceActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set a governance actor to active status within the compliance-fact federation."))
+
+)
