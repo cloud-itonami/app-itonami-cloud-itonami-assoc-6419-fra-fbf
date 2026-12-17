@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssociationCoverage } from './AssociationCoverage.js';
-import type { ComplianceFact } from './ComplianceFact.js';
+import type { Assoc6419FraFbfConceptNode } from './Assoc6419FraFbfConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryRule {
+export namespace Assoc6419FraFbfCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factId'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastAmendmentDate'
-    | 'ruleCategory'
-    | 'ruleId'
-    | 'ruleTitle'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredAssociations: AssociationCoverage.ObjectSet;
-    readonly sourceRule: $SingleLinkAccessor<ComplianceFact>;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc6419FraFbfConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,9 +58,9 @@ export namespace RegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -65,45 +76,39 @@ export namespace RegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAmendmentDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAmendmentDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly ruleId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace RegulatoryRule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryRule, RegulatoryRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6419FraFbfCrosswalkEdge, Assoc6419FraFbfCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryRule.Props = keyof RegulatoryRule.Props,
-  > = $Osdk.Instance<RegulatoryRule, OPTIONS, K>;
+    K extends keyof Assoc6419FraFbfCrosswalkEdge.Props = keyof Assoc6419FraFbfCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc6419FraFbfCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryRule.Props = keyof RegulatoryRule.Props,
+    K extends keyof Assoc6419FraFbfCrosswalkEdge.Props = keyof Assoc6419FraFbfCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryRule extends $ObjectTypeDefinition {
+export interface Assoc6419FraFbfCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Assoc6419FraFbfCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryRule.ObjectSet;
-    props: RegulatoryRule.Props;
-    linksType: RegulatoryRule.Links;
-    strictProps: RegulatoryRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'RegulatoryRule';
-    description: 'A single self-regulatory rule or code of conduct published by the FBF for the banking sector.';
-    displayName: 'Self-Regulatory Rule';
+    objectSet: Assoc6419FraFbfCrosswalkEdge.ObjectSet;
+    props: Assoc6419FraFbfCrosswalkEdge.Props;
+    linksType: Assoc6419FraFbfCrosswalkEdge.Links;
+    strictProps: Assoc6419FraFbfCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc6419FraFbfCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-6419-FRA-FBF concepts to external registries.';
+    displayName: 'ASSOC-6419-FRA-FBF Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredAssociations: $ObjectMetadata.Link<AssociationCoverage, true>;
-      sourceRule: $ObjectMetadata.Link<ComplianceFact, false>;
+      sourceConcept: $ObjectMetadata.Link<Assoc6419FraFbfConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +193,9 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +211,39 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAmendmentDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAmendmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'TargetConceptCode'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'TargetSchemeCode'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,23 @@ export interface RegulatoryRule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryRule';
+    rid: 'ri.Assoc6419FraFbfCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryRule = {
+export const Assoc6419FraFbfCrosswalkEdge = {
   type: 'object',
-  apiName: 'RegulatoryRule',
+  apiName: 'Assoc6419FraFbfCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryRule',
+    rid: 'ri.Assoc6419FraFbfCrosswalkEdge',
   },
-} satisfies RegulatoryRule & { internalDoNotUseMetadata: { rid: string } } as RegulatoryRule;
+} satisfies Assoc6419FraFbfCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc6419FraFbfCrosswalkEdge;
