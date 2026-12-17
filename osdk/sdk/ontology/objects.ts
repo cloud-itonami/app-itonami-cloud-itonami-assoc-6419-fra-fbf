@@ -1,6 +1,6 @@
-export { AssociationCoverage } from './objects/AssociationCoverage.js';
-export { AssociationFactsAbi } from './objects/AssociationFactsAbi.js';
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ComplianceFact } from './objects/ComplianceFact.js';
-export { GovernanceActor } from './objects/GovernanceActor.js';
-export { RegulatoryRule } from './objects/RegulatoryRule.js';
+export { Assoc6419FraFbfConceptNode } from './objects/Assoc6419FraFbfConceptNode.js';
+export { Assoc6419FraFbfCrosswalkEdge } from './objects/Assoc6419FraFbfCrosswalkEdge.js';
+export { Assoc6419FraFbfReceipt } from './objects/Assoc6419FraFbfReceipt.js';
+export { Assoc6419FraFbfSchemeEntry } from './objects/Assoc6419FraFbfSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

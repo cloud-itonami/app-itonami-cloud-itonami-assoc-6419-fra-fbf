@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace evaluateAssociationCoverage {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    associationCode: {
-      displayName: 'AssociationCode';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    coverageDate: {
-      displayName: 'CoverageDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    coverageId: {
-      displayName: 'CoverageId';
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,26 +59,32 @@ export namespace evaluateAssociationCoverage {
       nullable: false;
       type: 'string';
     };
-    isCovered: {
-      displayName: 'IsCovered';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    isicCode: {
-      displayName: 'IsicCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    iso3166Code: {
-      displayName: 'Iso3166Code';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    ruleId: {
-      displayName: 'RuleId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,14 +104,16 @@ export namespace evaluateAssociationCoverage {
   };
 
   /**
-   * Run the association-covered? predicate against an association code and ISO3166 country to determine spec-basis admission.
+   * Deterministically register a ASSOC-6419-FRA-FBF concept node from the official codebook.
    */
   export interface Params {
-    readonly associationCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly coverageDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coverageId: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +123,15 @@ export namespace evaluateAssociationCoverage {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCovered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly iso3166Code: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace evaluateAssociationCoverage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the association-covered? predicate against an association code and ISO3166 country to determine spec-basis admission.
+     * Deterministically register a ASSOC-6419-FRA-FBF concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: evaluateAssociationCoverage.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<evaluateAssociationCoverage.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Run the association-covered? predicate against an association code and ISO3166 country to determine spec-basis admission.
+ * Deterministically register a ASSOC-6419-FRA-FBF concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} associationCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [coverageDate]
- * @param {ActionParam.PrimitiveType<"string">} coverageId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCovered]
- * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"string">} iso3166Code
- * @param {ActionParam.PrimitiveType<"string">} [ruleId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface evaluateAssociationCoverage extends ActionDefinition<evaluateAssociationCoverage.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'evaluateAssociationCoverage';
-    description: 'Run the association-covered? predicate against an association code and ISO3166 country to determine spec-basis admission.';
-    displayName: 'Evaluate Association Coverage';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ASSOC-6419-FRA-FBF concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      AssociationCoverage: {
+      Assoc6419FraFbfConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: evaluateAssociationCoverage.ParamsDefinition;
-    rid: 'ri.action.evaluate-association-coverage';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'evaluate-association-coverage';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: evaluateAssociationCoverage.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'evaluateAssociationCoverage';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'evaluate-association-coverage';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const evaluateAssociationCoverage: evaluateAssociationCoverage = {
-  apiName: 'evaluateAssociationCoverage',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'evaluate-association-coverage',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
